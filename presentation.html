@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sternli Cafe — Презентация проекта</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #6B6B5A;
+            --color-bg-dark: #4A4A3A;
+            --color-bg-darker: #3A3A2A;
+            --color-bg-light: #7A7A6A;
+            --color-text: #F5F1E8;
+            --color-text-muted: #D4CFC4;
+            --color-text-dim: #A8A398;
+            --color-accent: #C9B99A;
+            --color-accent-light: #E8DCC8;
+            --color-coffee: #4A3728;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+            --max-width: 1400px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg-darker);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .presentation {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        /* Slide Base */
+        .slide {
+            min-height: 100vh;
+            padding: 6rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Slide 1: Title */
+        .slide-title {
+            background: linear-gradient(135deg, var(--color-bg-darker) 0%, var(--color-bg-dark) 100%);
+            text-align: center;
+        }
+
+        .slide-title::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(201, 185, 154, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .presentation-label {
+            font-size: 0.8rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 2rem;
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border: 1px solid rgba(201, 185, 154, 0.3);
+            border-radius: 30px;
+        }
+
+        .presentation-title {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .presentation-subtitle {
+            font-family: var(--font-serif);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 300;
+            color: var(--color-accent);
+            letter-spacing: 6px;
+            margin-bottom: 3rem;
+        }
+
+        .presentation-meta {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+
+        .meta-label {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-text-dim);
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-value {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: var(--color-text);
+            letter-spacing: 2px;
+        }
+
+        /* Slide 2: About */
+        .slide-about {
+            background: var(--color-bg);
+        }
+
+        .section-number {
+            font-family: var(--font-serif);
+            font-size: 8rem;
+            font-weight: 300;
+            color: var(--color-accent);
+            opacity: 0.2;
+            position: absolute;
+            top: 2rem;
+            left: 5%;
+            line-height: 1;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-visual {
+            position: relative;
+            height: 500px;
+            background: var(--color-bg-dark);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .about-visual::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(201, 185, 154, 0.1), transparent);
+        }
+
+        .browser-mockup {
+            width: 90%;
+            height: 85%;
+            background: var(--color-bg-darker);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .browser-header {
+            height: 40px;
+            background: rgba(245, 241, 232, 0.05);
+            display: flex;
+            align-items: center;
+            padding: 0 1rem;
+            gap: 0.5rem;
+        }
+
+        .browser-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(245, 241, 232, 0.2);
+        }
+
+        .browser-dot:nth-child(1) { background: #ff5f57; }
+        .browser-dot:nth-child(2) { background: #ffbd2e; }
+        .browser-dot:nth-child(3) { background: #28ca42; }
+
+        .browser-content {
+            padding: 2rem;
+            height: calc(100% - 40px);
+            background: var(--color-bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .browser-content .mock-logo {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .browser-content .mock-text {
+            width: 60%;
+            height: 8px;
+            background: rgba(245, 241, 232, 0.1);
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .browser-content .mock-text.short {
+            width: 40%;
+        }
+
+        /* Slide 3: Goals */
+        .slide-goals {
+            background: var(--color-bg-dark);
+        }
+
+        .goals-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .goals-header h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .goals-header p {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .goal-card {
+            padding: 3rem 2rem;
+            background: rgba(245, 241, 232, 0.03);
+            border: 1px solid rgba(245, 241, 232, 0.08);
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .goal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .goal-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .goal-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(201, 185, 154, 0.3);
+            background: rgba(245, 241, 232, 0.05);
+        }
+
+        .goal-number {
+            font-family: var(--font-serif);
+            font-size: 4rem;
+            font-weight: 300;
+            color: var(--color-accent);
+            opacity: 0.3;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .goal-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .goal-card p {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+        }
+
+        /* Slide 4: Audience */
+        .slide-audience {
+            background: var(--color-bg);
+        }
+
+        .audience-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .audience-text h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 2rem;
+        }
+
+        .audience-text p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .audience-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .audience-list li {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--color-text);
+        }
+
+        .audience-list li::before {
+            content: '✦';
+            color: var(--color-accent);
+            font-size: 1.2rem;
+        }
+
+        .audience-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .audience-card {
+            padding: 2rem;
+            background: var(--color-bg-dark);
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .audience-card:hover {
+            transform: translateY(-5px);
+            background: var(--color-bg-light);
+        }
+
+        .audience-card:nth-child(2) {
+            margin-top: 2rem;
+        }
+
+        .audience-card:nth-child(3) {
+            margin-top: -2rem;
+        }
+
+        .audience-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .audience-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .audience-card p {
+            font-size: 0.85rem;
+            color: var(--color-text-dim);
+            line-height: 1.6;
+        }
+
+        /* Slide 5: Design */
+        .slide-design {
+            background: var(--color-bg-darker);
+        }
+
+        .design-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .design-header h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .design-showcase {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .design-element {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(245, 241, 232, 0.03);
+            border-radius: 15px;
+            border: 1px solid rgba(245, 241, 232, 0.08);
+        }
+
+        .color-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .color-1 { background: #6B6B5A; }
+        .color-2 { background: #4A4A3A; }
+        .color-3 { background: #C9B99A; }
+        .color-4 { background: #F5F1E8; }
+
+        .design-element h4 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .design-element p {
+            font-size: 0.8rem;
+            color: var(--color-text-dim);
+            font-family: monospace;
+        }
+
+        .typography-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            padding: 3rem;
+            background: rgba(245, 241, 232, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(245, 241, 232, 0.08);
+        }
+
+        .typo-item h3 {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+
+        .typo-serif {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .typo-sans {
+            font-family: var(--font-sans);
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .typo-item p {
+            font-size: 0.85rem;
+            color: var(--color-text-dim);
+        }
+
+        /* Slide 6: Tools */
+        .slide-tools {
+            background: var(--color-bg);
+        }
+
+        .tools-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .tools-header h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .tools-header p {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .tool-card {
+            padding: 3rem 2rem;
+            background: rgba(245, 241, 232, 0.03);
+            border: 1px solid rgba(245, 241, 232, 0.08);
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(201, 185, 154, 0.3);
+            background: rgba(245, 241, 232, 0.05);
+        }
+
+        .tool-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 2rem;
+            background: var(--color-bg-dark);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            transition: all 0.4s ease;
+        }
+
+        .tool-card:hover .tool-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: var(--color-accent);
+            color: var(--color-bg-darker);
+        }
+
+        .tool-icon.figma { color: #F24E1E; }
+        .tool-icon.html { color: #E34F26; }
+        .tool-icon.css { color: #1572B6; }
+        .tool-icon.js { color: #F7DF1E; }
+
+        .tool-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .tool-card p {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .tool-features {
+            list-style: none;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .tool-features li {
+            font-size: 0.8rem;
+            color: var(--color-text-dim);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .tool-features li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+        }
+
+        /* Slide 7: Features */
+        .slide-features {
+            background: var(--color-bg-dark);
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .features-header h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 2rem;
+            padding: 2rem;
+            background: rgba(245, 241, 232, 0.03);
+            border-radius: 15px;
+            border: 1px solid rgba(245, 241, 232, 0.08);
+            transition: all 0.4s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(245, 241, 232, 0.05);
+            border-color: rgba(201, 185, 154, 0.2);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--color-bg);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text h3 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .feature-text p {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+
+        /* Slide 8: Final */
+        .slide-final {
+            background: linear-gradient(135deg, var(--color-bg-darker) 0%, var(--color-bg-dark) 100%);
+            text-align: center;
+        }
+
+        .slide-final::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 185, 154, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .final-content h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .final-content p {
+            font-size: 1.2rem;
+            color: var(--color-text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        .final-cta {
+            display: inline-flex;
+            gap: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-sans);
+        }
+
+        .btn-primary {
+            background: var(--color-text);
+            color: var(--color-bg-darker);
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-text);
+            border: 1px solid rgba(245, 241, 232, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-text);
+            color: var(--color-bg-darker);
+            transform: translateY(-3px);
+        }
+
+        .final-stats {
+            display: flex;
+            justify-content: center;
+            gap: 5rem;
+            margin-top: 5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .final-stat {
+            text-align: center;
+        }
+
+        .final-stat-number {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--color-accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .final-stat-label {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-text-dim);
+        }
+
+        /* Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 1000;
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(245, 241, 232, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: var(--color-accent);
+            transform: scale(1.3);
+        }
+
+        .nav-dot:hover {
+            background: var(--color-accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .about-grid,
+            .audience-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .goals-grid,
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .design-showcase {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+
+            .final-stats {
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 4rem 5%;
+            }
+
+            .goals-grid,
+            .tools-grid,
+            .design-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .audience-visual {
+                grid-template-columns: 1fr;
+            }
+
+            .audience-card:nth-child(2),
+            .audience-card:nth-child(3) {
+                margin-top: 0;
+            }
+
+            .typography-showcase {
+                grid-template-columns: 1fr;
+            }
+
+            .presentation-meta {
+                gap: 2rem;
+            }
+
+            .final-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .nav-dots {
+                display: none;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="nav-dot active" data-slide="0"></div>
+        <div class="nav-dot" data-slide="1"></div>
+        <div class="nav-dot" data-slide="2"></div>
+        <div class="nav-dot" data-slide="3"></div>
+        <div class="nav-dot" data-slide="4"></div>
+        <div class="nav-dot" data-slide="5"></div>
+        <div class="nav-dot" data-slide="6"></div>
+        <div class="nav-dot" data-slide="7"></div>
+    </div>
+
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <section class="slide slide-title">
+            <div class="slide-content">
+                <div class="presentation-label">Презентация проекта</div>
+                <h1 class="presentation-title">STERNLI</h1>
+                <p class="presentation-subtitle">CAFE</p>
+                
+                <div class="presentation-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Проект</div>
+                        <div class="meta-value">Веб-сайт кофейни</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Год</div>
+                        <div class="meta-value">2026</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Локация</div>
+                        <div class="meta-value">Zermatt, Switzerland</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Стек</div>
+                        <div class="meta-value">HTML / CSS / JS</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: About -->
+        <section class="slide slide-about">
+            <div class="section-number">01</div>
+            <div class="slide-content">
+                <div class="about-grid">
+                    <div class="about-text fade-in">
+                        <h2>О проекте</h2>
+                        <p>
+                            Sternli Cafe — это современный веб-сайт для премиальной кофейни, 
+                            расположенной в сердце альпийских гор. Сайт создан для передачи 
+                            атмосферы спокойной элегантности и философии осознанного потребления кофе.
+                        </p>
+                        <p>
+                            Проект объединяет минималистичный дизайн, плавные анимации и 
+                            продуманную пользовательскую навигацию, чтобы каждый посетитель 
+                            мог почувствовать уникальность места ещё до визита.
+                        </p>
+                    </div>
+                    <div class="about-visual fade-in">
+                        <div class="browser-mockup">
+                            <div class="browser-header">
+                                <div class="browser-dot"></div>
+                                <div class="browser-dot"></div>
+                                <div class="browser-dot"></div>
+                            </div>
+                            <div class="browser-content">
+                                <div class="mock-logo">STERNLI</div>
+                                <div class="mock-text"></div>
+                                <div class="mock-text short"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Goals -->
+        <section class="slide slide-goals">
+            <div class="slide-content">
+                <div class="goals-header fade-in">
+                    <h2>Цели проекта</h2>
+                    <p>Ключевые задачи, которые решает сайт</p>
+                </div>
+
+                <div class="goals-grid">
+                    <div class="goal-card fade-in">
+                        <div class="goal-number">01</div>
+                        <h3>Привлечение гостей</h3>
+                        <p>Создать привлекательное онлайн-представление кофейни для привлечения новых посетителей и укрепления лояльности постоянных гостей.</p>
+                    </div>
+
+                    <div class="goal-card fade-in">
+                        <div class="goal-number">02</div>
+                        <h3>Передача атмосферы</h3>
+                        <p>Визуально и текстово передать уникальную атмосферу горного кафе, его философию и ценности через дизайн и контент.</p>
+                    </div>
+
+                    <div class="goal-card fade-in">
+                        <div class="goal-number">03</div>
+                        <h3>Информирование</h3>
+                        <p>Предоставить полную информацию о меню, процессе приготовления кофе, часах работы и контактных данных в удобном формате.</p>
+                    </div>
+
+                    <div class="goal-card fade-in">
+                        <div class="goal-number">04</div>
+                        <h3>Удобство навигации</h3>
+                        <p>Обеспечить интуитивно понятную навигацию и быстрый доступ к ключевой информации для пользователей всех устройств.</p>
+                    </div>
+
+                    <div class="goal-card fade-in">
+                        <div class="goal-number">05</div>
+                        <h3>Построение бренда</h3>
+                        <p>Укрепить позиционирование Sternli как премиальной кофейни с уникальной философией и высокими стандартами качества.</p>
+                    </div>
+
+                    <div class="goal-card fade-in">
+                        <div class="goal-number">06</div>
+                        <h3>Вовлечение аудитории</h3>
+                        <p>Создать интерактивный опыт через анимации и микровзаимодействия, который удерживает внимание и побуждает к действию.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Audience -->
+        <section class="slide slide-audience">
+            <div class="slide-content">
+                <div class="audience-content">
+                    <div class="audience-text fade-in">
+                        <h2>Целевая аудитория</h2>
+                        <p>
+                            Сайт ориентирован на ценителей качественного кофе и уникальных 
+                            впечатлений, которые ищут не просто место для чашки кофе, а 
+                            полноценный опыт.
+                        </p>
+                        <ul class="audience-list">
+                            <li>Любители specialty кофе и кофеен третьей волны</li>
+                            <li>Туристы и путешественники, посещающие альпийский регион</li>
+                            <li>Фрилансеры и удалённые работники, ищущие вдохновение</li>
+                            <li>Ценители минималистичного дизайна и эстетики</li>
+                            <li>Местные жители, поддерживающие локальный бизнес</li>
+                        </ul>
+                    </div>
+
+                    <div class="audience-visual fade-in">
+                        <div class="audience-card">
+                            <div class="audience-icon">☕</div>
+                            <h4>Кофеманы</h4>
+                            <p>Ценители вкуса и качества</p>
+                        </div>
+                        <div class="audience-card">
+                            <div class="audience-icon">✈️</div>
+                            <h4>Туристы</h4>
+                            <p>Исследователи региона</p>
+                        </div>
+                        <div class="audience-card">
+                            <div class="audience-icon">💻</div>
+                            <h4>Фрилансеры</h4>
+                            <p>Удалённые работники</p>
+                        </div>
+                        <div class="audience-card">
+                            <div class="audience-icon">🎨</div>
+                            <h4>Эстеты</h4>
+                            <p>Ценители дизайна</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Design -->
+        <section class="slide slide-design">
+            <div class="slide-content">
+                <div class="design-header fade-in">
+                    <h2>Дизайн и стиль</h2>
+                </div>
+
+                <div class="design-showcase fade-in">
+                    <div class="design-element">
+                        <div class="color-circle color-1"></div>
+                        <h4>Olive</h4>
+                        <p>#6B6B5A</p>
+                    </div>
+                    <div class="design-element">
+                        <div class="color-circle color-2"></div>
+                        <h4>Dark</h4>
+                        <p>#4A4A3A</p>
+                    </div>
+                    <div class="design-element">
+                        <div class="color-circle color-3"></div>
+                        <h4>Accent</h4>
+                        <p>#C9B99A</p>
+                    </div>
+                    <div class="design-element">
+                        <div class="color-circle color-4"></div>
+                        <h4>Cream</h4>
+                        <p>#F5F1E8</p>
+                    </div>
+                </div>
+
+                <div class="typography-showcase fade-in">
+                    <div class="typo-item">
+                        <h3>Заголовки</h3>
+                        <div class="typo-serif">Cormorant Garamond</div>
+                        <p>Элегантный serif шрифт для создания премиального ощущения</p>
+                    </div>
+                    <div class="typo-item">
+                        <h3>Основной текст</h3>
+                        <div class="typo-sans">Inter</div>
+                        <p>Чистый sans-serif для отличной читаемости на всех устройствах</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Tools -->
+        <section class="slide slide-tools">
+            <div class="slide-content">
+                <div class="tools-header fade-in">
+                    <h2>Инструменты реализации</h2>
+                    <p>Технологии и инструменты, использованные для создания проекта</p>
+                </div>
+
+                <div class="tools-grid">
+                    <div class="tool-card fade-in">
+                        <div class="tool-icon figma">F</div>
+                        <h3>Figma</h3>
+                        <p>Проектирование и дизайн интерфейса</p>
+                        <ul class="tool-features">
+                            <li>Прототипирование</li>
+                            <li>Дизайн-система</li>
+                            <li>UI компоненты</li>
+                            <li>Адаптивные макеты</li>
+                        </ul>
+                    </div>
+
+                    <div class="tool-card fade-in">
+                        <div class="tool-icon html">&lt;/&gt;</div>
+                        <h3>HTML5</h3>
+                        <p>Структура и семантика контента</p>
+                        <ul class="tool-features">
+                            <li>Семантическая вёрстка</li>
+                            <li>SEO оптимизация</li>
+                            <li>Доступность (a11y)</li>
+                            <li>Мета-теги</li>
+                        </ul>
+                    </div>
+
+                    <div class="tool-card fade-in">
+                        <div class="tool-icon css">{ }</div>
+                        <h3>CSS3</h3>
+                        <p>Стилизация и анимации</p>
+                        <ul class="tool-features">
+                            <li>CSS Variables</li>
+                            <li>Flexbox & Grid</li>
+                            <li>Анимации и переходы</li>
+                            <li>Адаптивность</li>
+                        </ul>
+                    </div>
+
+                    <div class="tool-card fade-in">
+                        <div class="tool-icon js">JS</div>
+                        <h3>JavaScript</h3>
+                        <p>Интерактивность и динамика</p>
+                        <ul class="tool-features">
+                            <li>Intersection Observer</li>
+                            <li>Плавный скролл</li>
+                            <li>Микровзаимодействия</li>
+                            <li>Слайдеры</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Features -->
+        <section class="slide slide-features">
+            <div class="slide-content">
+                <div class="features-header fade-in">
+                    <h2>Ключевые функции</h2>
+                </div>
+
+                <div class="features-list">
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon">🎨</div>
+                        <div class="feature-text">
+                            <h3>Адаптивный дизайн</h3>
+                            <p>Идеальное отображение на всех устройствах — от мобильных телефонов до десктопов</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon">✨</div>
+                        <div class="feature-text">
+                            <h3>Плавные анимации</h3>
+                            <p>Микровзаимодействия и scroll-анимации для улучшения пользовательского опыта</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon">📱</div>
+                        <div class="feature-text">
+                            <h3>Мобильная навигация</h3>
+                            <p>Удобное мобильное меню с анимацией и полной функциональностью</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-text">
+                            <h3>Интерактивные элементы</h3>
+                            <p>Magnetic buttons, cursor follower и другие интерактивные детали</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon"></div>
+                        <div class="feature-text">
+                            <h3>Быстрая загрузка</h3>
+                            <p>Оптимизированный код без внешних зависимостей для максимальной скорости</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon">🔄</div>
+                        <div class="feature-text">
+                            <h3>Слайдер отзывов</h3>
+                            <p>Автоматическая ротация отзывов гостей с возможностью ручного управления</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-text">
+                            <h3>Анимированная статистика</h3>
+                            <p>Счётчики с анимацией при появлении в viewport для визуального эффекта</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon"></div>
+                        <div class="feature-text">
+                            <h3>Форма обратной связи</h3>
+                            <p>Удобная контактная форма с floating labels и валидацией</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Final -->
+        <section class="slide slide-final">
+            <div class="slide-content final-content">
+                <h2>STERNLI CAFE</h2>
+                <p>
+                    Момент спокойной элегантности в каждой чашке. 
+                    Сайт создан с вниманием к деталям, любовью к кофе 
+                    и уважением к пользователям.
+                </p>
+
+                <div class="final-cta">
+                    <a href="#" class="btn btn-primary">Посмотреть сайт</a>
+                    <a href="#" class="btn btn-secondary">Связаться</a>
+                </div>
+
+                <div class="final-stats">
+                    <div class="final-stat">
+                        <span class="final-stat-number">8</span>
+                        <span class="final-stat-label">Секций</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="final-stat-number">15+</span>
+                        <span class="final-stat-label">Анимаций</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="final-stat-number">100%</span>
+                        <span class="final-stat-label">Адаптивность</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="final-stat-number">0</span>
+                        <span class="final-stat-label">Зависимостей</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navigation dots
+        const slides = document.querySelectorAll('.slide');
+        const navDots = document.querySelectorAll('.nav-dot');
+
+        const slideObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const index = Array.from(slides).indexOf(entry.target);
+                    navDots.forEach((dot, i) => {
+                        dot.classList.toggle('active', i === index);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        slides.forEach(slide => slideObserver.observe(slide));
+
+        navDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const index = parseInt(dot.getAttribute('data-slide'));
+                slides[index].scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
